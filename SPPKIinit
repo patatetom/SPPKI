@@ -127,7 +127,7 @@ echo; source .read.user
 read -rsp "Use « $USER » for certificat ([Ctrl]-[C] to abort) ? "; echo
 echo; source .read.pass; echo
 openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 -out users/$USER.key
-openssl req -new -key users/$USER.key -config .conf -out .$USER.csr -subj "/CN=$USER/O=Company/OU=Customer"
+openssl req -new -key users/$USER.key -config .conf -out .$USER.csr -subj "/CN=$USER/$SUBJ"
 openssl ca -batch -config .conf -extensions ext_user -in .$USER.csr -out users/$USER.crt -passin env:CAPASS
 unset CAPASS; rm .$USER.csr; chmod 400 users/$USER.{crt,key}
 echo; echo '📦  User P12 generation...'
